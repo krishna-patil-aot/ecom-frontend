@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api", // change backend to port 5000
+  baseURL: "https://ecom-backend-k1t3.onrender.com/api", // change backend to port 5000
   withCredentials: true,
 });
 
@@ -14,18 +14,15 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        window.location.href = "/login";
-      }
-    }
-    return Promise.reject(error);
-  },
-);
+api.interceptors.request.use((config) => {
+  const token = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("token="))
+    ?.split("=")[1];
+
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+
+  return config;
+});
 
 export default api;
