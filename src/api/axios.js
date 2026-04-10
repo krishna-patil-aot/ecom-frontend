@@ -2,7 +2,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://ecom-backend-k1t3.onrender.com/api", // change backend to port 5000
+  // baseURL: "https://ecom-backend-k1t3.onrender.com/api", // change backend to port 5000
+  baseURL: "http://localhost:5000/api",
   withCredentials: true,
 });
 
